@@ -1,8 +1,12 @@
 
 from flask import Flask, jsonify, request, render_template
+from flask_cors import CORS
 import sqlite3
 
 app = Flask(__name__)
+
+# Allow GitHub Pages to communicate with Render
+CORS(app)
 
 DATABASE = "team.db"
 
@@ -56,9 +60,11 @@ def home():
 @app.route("/members", methods=["GET"])
 def get_members():
     conn = get_db()
+
     members = conn.execute(
         "SELECT * FROM members ORDER BY id"
     ).fetchall()
+
     conn.close()
 
     return jsonify([
@@ -76,7 +82,10 @@ def get_members():
 def update_member(member_id):
     data = request.get_json(silent=True)
 
-    if not isinstance(data, dict) or not isinstance(data.get("available"), bool):
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("available"), bool)
+    ):
         return jsonify({
             "error": "A boolean availability value is required"
         }), 400

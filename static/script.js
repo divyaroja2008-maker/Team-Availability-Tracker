@@ -1,4 +1,6 @@
 
+const API_URL = "https://team-availability-tracker-s6j3.onrender.com";
+
 const memberList = document.getElementById("member-list");
 const availableCount = document.getElementById("available-count");
 const totalCount = document.getElementById("total-count");
@@ -8,7 +10,7 @@ async function loadMembers() {
     memberList.textContent = "Loading team members...";
 
     try {
-        const response = await fetch("/members");
+        const response = await fetch(`${API_URL}/members`);
 
         if (!response.ok) {
             throw new Error("Unable to load team members");
@@ -19,7 +21,7 @@ async function loadMembers() {
 
     } catch (error) {
         memberList.textContent = "Failed to load team members.";
-        message.textContent = error.message;
+        message.textContent = "Unable to connect to the server.";
     }
 }
 
@@ -48,22 +50,19 @@ function displayMembers(members) {
         const button = document.createElement("button");
         button.textContent = member.available ? "Mark Unavailable" : "Mark Available";
 
-        button.addEventListener("click", () => updateAvailability(member, button));
+        button.addEventListener("click", () => updateAvailability(member));
 
         card.append(name, role, status, button);
         memberList.appendChild(card);
     });
 }
 
-async function updateAvailability(member, button) {
-    const previousValue = member.available;
-    const newValue = !previousValue;
-
-    button.disabled = true;
+async function updateAvailability(member) {
+    const newValue = !member.available;
     message.textContent = "Updating availability...";
 
     try {
-        const response = await fetch(`/members/${member.id}`, {
+        const response = await fetch(`${API_URL}/members/${member.id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"
@@ -72,20 +71,15 @@ async function updateAvailability(member, button) {
         });
 
         if (!response.ok) {
-            throw new Error("Server could not update availability");
+            throw new Error("Update failed");
         }
 
-        await response.json();
         message.textContent = "Availability updated successfully!";
         await loadMembers();
 
     } catch (error) {
-        member.available = previousValue;
         message.textContent = "Update failed. Please try again.";
         await loadMembers();
-
-    } finally {
-        button.disabled = false;
     }
 }
 

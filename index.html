@@ -4,13 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Availability Tracker</title>
-    <meta http-equiv="refresh" content="0; url=https://team-availability-tracker-s6j3.onrender.com/">
+    <link rel="stylesheet" href="./static/style.css">
 </head>
 <body>
-    <h2>Team Availability Tracker</h2>
-    <p>Opening your application...</p>
-    <a href="https://team-availability-tracker-s6j3.onrender.com/">
-        Open Team Availability Tracker
-    </a>
+
+    <header>
+        <h1>Team Availability Tracker</h1>
+        <p>Manage your team's availability easily</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <h2>Team Overview</h2>
+            <p>Available Members: <strong id="available-count">0</strong></p>
+            <p>Total Members: <strong id="total-count">0</strong></p>
+        </section>
+
+        <section>
+            <h2>Team Members</h2>
+            <div id="member-list" class="member-grid">
+                Loading team members...
+            </div>
+            <p id="message" role="status"></p>
+        </section>
+    </main>
+
+    <script src="./static/script.js"></script>
 </body>
 </html>
