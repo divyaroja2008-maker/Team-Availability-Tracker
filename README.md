@@ -1,16 +1,32 @@
 # Team Availability Tracker
 
-A simple web application to manage and monitor team members' availability.
+Manage your team's availability easily with a simple and responsive web application.
 
-## Features
+## 🌐 Live Project
+
+**Live Website:** https://team-availability-tracker-s6j3.onrender.com/
+
+**GitHub Repository:** https://github.com/divyaroja2008-maker/Team-Availability-Tracker
+
+**GitHub Pages:** https://divyaroja2008-maker.github.io/Team-Availability-Tracker/
+
+## 📌 Project Overview
+
+The Team Availability Tracker helps manage team members' availability. It displays team members, their roles, and their current availability status.
+
+## ✨ Features
+
 - Display team members and their roles.
 - Show available and unavailable status.
 - Update availability using buttons.
-- Display total and available member counts.
+- Display available member count.
+- Display total team members.
 - Store member details using SQLite.
 - Responsive design for desktop and mobile.
+- Update status through Flask API.
 
-## Technologies Used
+## 🛠️ Technologies Used
+
 - Python
 - Flask
 - SQLite
@@ -18,29 +34,52 @@ A simple web application to manage and monitor team members' availability.
 - CSS
 - JavaScript
 
-## How to Run
+## 👥 Sample Team Members
 
-1. Install the required packages:
+| Name | Role |
+|---|---|
+| Arun | Developer |
+| Priya | Designer |
+| Kumar | Tester |
+| Divya | Frontend Developer |
+| Rahul | Backend Developer |
+| Meena | Project Manager |
 
-   `py -m pip install -r requirements.txt`
-
-2. Start the application:
-
-   `py app.py`
-
-3. Open your browser:
-
-   `http://127.0.0.1:5000/`
-
-## API Endpoints
+## 🔗 API Endpoints
 
 - `GET /members` – View all team members.
 - `PATCH /members/<id>` – Update a member's availability.
 
-## Screenshots
+## 💻 How to Run Locally
+
+1. Clone the repository:
+
+   `git clone https://github.com/divyaroja2008-maker/Team-Availability-Tracker.git`
+
+2. Open the project folder.
+
+3. Install dependencies:
+
+   `py -m pip install -r requirements.txt`
+
+4. Run the application:
+
+   `py app.py`
+
+5. Open in your browser:
+
+   `http://127.0.0.1:5000/`
+
+## 📸 Screenshots
 
 ### Desktop View
+
 ![Desktop Screenshot](desktop-screenshot.png)
 
 ### Mobile View
+
 ![Mobile Screenshot](mobile-screenshot.png)
+
+## 👩‍💻 Developed By
+
+Team Availability Tracker Project
